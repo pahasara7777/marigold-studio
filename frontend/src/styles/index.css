@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens: the palette is exactly sage / off-white / tomato (+ a derived ink for text) ---------- */
+@theme {
+  --color-off: #f7f5ef;
+  --color-sage: #9caf88;
+  --color-tomato: #e8412c;
+  --color-ink: #232b1f;
+
+  --color-sage-50: #eeeee4;
+  --color-sage-100: #e0e4d5;
+  --color-sage-300: #c9d2bb;
+  --color-sage-700: #4f6b3a;
+  --color-muted: #4a5444;
+  --color-tomato-50: #f9e9e4;
+  --color-tomato-100: #f5dcd4;
+  --color-tomato-700: #b5301d;
+
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 1px 2px rgb(35 43 31 / 0.06), 0 4px 14px rgb(35 43 31 / 0.05);
+  --shadow-pop: 0 10px 30px rgb(35 43 31 / 0.14);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-off); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+::selection { background: var(--color-sage); color: var(--color-ink); }
+
+/* Boot screen (removed by main.jsx once React mounts) */
+.boot { position: fixed; inset: 0; display: grid; place-items: center; background: var(--color-off); z-index: 100; transition: opacity 0.3s; }
+.boot span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--color-sage-300); border-top-color: var(--color-tomato); animation: spin 0.8s linear infinite; }
+.boot.done { opacity: 0; pointer-events: none; }
+
+/* Skeleton shimmer */
+.skeleton { background: linear-gradient(90deg, var(--color-sage-100) 25%, var(--color-sage-50) 50%, var(--color-sage-100) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: var(--radius-md); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.shake { animation: shake 0.35s; }
+
+.hide-scroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
