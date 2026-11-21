@@ -21,6 +21,11 @@ export const productSchema = z.object({
   price: z.coerce.number({ invalid_type_error: 'Enter a price' }).min(0),
   stock: z.coerce.number().int().min(0).optional(),
   lowStockThreshold: z.coerce.number().int().min(0).optional(),
+  cost: z.union([z.literal(''), z.coerce.number().min(0)]).optional(),
+  compareAtPrice: z.union([z.literal(''), z.coerce.number().min(0)]).optional(),
+  image: z.string().trim().max(300).refine((v) => !v || /^(\/|https?:\/\/)/.test(v), 'Use a path starting with / or a full https URL').optional(),
+  description: z.string().trim().max(2000).optional(),
+  isFeatured: z.boolean().optional(),
 });
 export const expenseSchema = z.object({ title: z.string().trim().min(2, 'Title is required'), category: z.string(), amount: z.coerce.number().min(0.01, 'Enter an amount') });
 export const bookingSchema = z.object({ service: z.string().min(1, 'Choose a service'), stylist: z.string().min(1, 'Choose a stylist'), start: z.string().min(1, 'Choose a time') });

@@ -24,6 +24,12 @@ const products = [
   ['Argan Repair Oil', 'Aurum', 'Hair', 49, 61, 9, '#8A5A12', 'p6.png', true, 'Cold-pressed argan oil for dry ends.'],
   ['Hydra Glow Serum', 'Noor', 'Skin', 68, 0, 12, '#0F766E', 'p7.png', true, 'Hyaluronic serum for all-day hydration.'],
   ['Gel Polish, Rose Clay', 'Solenne', 'Nails', 19, 0, 20, '#B4543A', 'p8.png', false, 'Long-wear gel polish in a muted rose.'],
+  ['Studio Gift Box', 'Marigold', 'Gifts', 79, 95, 10, '#C2410C', 'n20.jpg', true, 'Serum, oil and shampoo in a ready-to-give box with dried orange and eucalyptus.'],
+  ['Wide-Tooth Detangling Comb', 'Marigold', 'Tools', 14, 0, 40, '#8A5A12', 'n17.jpg', false, 'Hand-finished wooden comb that detangles wet hair without breakage.'],
+  ['Scalp Massage Dropper Oil', 'Aurum', 'Hair', 32, 0, 15, '#8A5A12', 'l6.jpg', false, 'Light botanical oil in an amber dropper bottle for nightly scalp massage.'],
+  ['Everyday Hydration Trio', 'Kelo', 'Body', 58, 72, 7, '#1F3D2F', 'n13.jpg', false, 'Cleanser, conditioner and balm set in matching refillable packaging.'],
+  ['Pro Styling Set', 'Verde Lab', 'Tools', 64, 0, 4, '#3F3F46', 'l4.jpg', false, 'Salon-tested styling essentials for a polished finish at home.'],
+  ['Glow Facial Oil', 'Noor', 'Skin', 46, 0, 0, '#0F766E', 'l3.jpg', false, 'Nourishing facial oil for a dewy finish. Back in stock soon.'],
 ];
 
 const services = [
