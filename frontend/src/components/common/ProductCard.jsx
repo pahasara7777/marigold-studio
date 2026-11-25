@@ -17,7 +17,7 @@ export function ProductImage({ product, className = '' }) {
   return (
     <div className={`grid place-items-center overflow-hidden bg-sage-50 ${className}`}>
       {product.image && !broken ? (
-        <img src={product.image} alt={product.name} loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
+        <img src={product.image} alt={product.name} loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-contain p-6 transition-transform duration-500 group-hover:scale-105" />
       ) : <span className="font-display text-4xl font-extrabold text-sage-300" aria-hidden="true">{product.name[0]}</span>}
     </div>
   );
