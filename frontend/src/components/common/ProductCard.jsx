@@ -61,7 +61,7 @@ function Card({ product }) {
       <WishlistButton id={product._id} className="absolute right-3 top-3" />
       <div className="flex flex-1 flex-col gap-1 p-4">
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{product.brand}</p>
-        <Link to={`/product/${product.slug}`} className="font-display text-base font-bold leading-snug hover:underline">{product.name}</Link>
+        <Link to={`/product/${product.slug}`} className="font-display text-lg font-normal leading-snug hover:underline">{product.name}</Link>
         <div className="mt-auto flex items-end justify-between pt-3">
           <p className="flex items-baseline gap-2"><span className="text-lg font-bold">{fmtMoney(product.price)}</span>{sale && <s className="text-sm text-muted">{fmtMoney(product.compareAtPrice)}</s>}</p>
           <button disabled={out} onClick={() => { add(product); toast.success(`${product.name} added to cart`); }} aria-label={`Add ${product.name} to cart`}
