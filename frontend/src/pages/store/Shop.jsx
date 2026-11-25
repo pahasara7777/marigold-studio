@@ -31,8 +31,11 @@ export default function Shop() {
 
   return (
     <PageTransition className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-4xl font-extrabold">Shop</h1>
-      <p className="mt-1 text-muted">Professional care for hair, skin and nails.</p>
+      <div className="relative mb-2 overflow-hidden rounded-[var(--radius-lg)] bg-ink text-off">
+        <img src="/images/n13.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/85 to-transparent" />
+        <div className="relative px-6 py-10 sm:px-10 sm:py-14"><h1 className="text-4xl font-extrabold">Shop</h1><p className="mt-1 text-sage-300">Professional care for hair, skin and nails.</p></div>
+      </div>
 
       <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="hide-scroll flex gap-2 overflow-x-auto" role="tablist" aria-label="Categories">
