@@ -46,7 +46,7 @@ export default function Shop() {
           ))}
         </div>
         <div className="flex flex-1 flex-wrap items-center gap-2 lg:justify-end">
-          <div className="relative min-w-48 flex-1 lg:max-w-xs"><Search size={16} className="absolute left-3 top-3.5 text-muted" /><input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search products" aria-label="Search products" className="h-11 w-full rounded-[var(--radius-md)] border border-sage-300 bg-white/60 pl-9 pr-3 text-sm outline-none focus:border-ink" /></div>
+          <div className="relative min-w-48 flex-1 lg:max-w-xs"><Search size={16} className="absolute left-3 top-3.5 text-muted" /><input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Search products" aria-label="Search products" className="h-11 w-full rounded-[var(--radius-md)] border border-ink/20 bg-transparent pl-9 pr-3 text-sm outline-none focus:border-ink" /></div>
           <label className="flex items-center gap-2 text-sm font-semibold"><SlidersHorizontal size={16} /><span className="sr-only">Sort by</span>
             <select value={sort} onChange={(e) => set('sort', e.target.value)} className="h-11 rounded-[var(--radius-md)] border border-sage-300 bg-white/60 px-3 text-sm">{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           <label className="flex items-center gap-2 text-sm font-semibold">Max <input type="number" min="0" value={maxPrice} onChange={(e) => { setMax(e.target.value); setPage(1); }} placeholder="Any" className="h-11 w-24 rounded-[var(--radius-md)] border border-sage-300 bg-white/60 px-3 text-sm" aria-label="Maximum price" /></label>
