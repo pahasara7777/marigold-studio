@@ -12,7 +12,7 @@ export default function Cart() {
   const { lines, setQty, remove, subtotal, shipping, total, freeFrom } = useCart();
   const left = Math.max(0, freeFrom - subtotal);
 
-  if (!lines.length) return <PageTransition className="mx-auto max-w-2xl px-4 py-16"><EmptyState title="Your cart is empty" text="Add a few favourites and they will wait for you here." action={<Link to="/shop"><Button>Browse the shop</Button></Link>} /></PageTransition>;
+  if (!lines.length) return <PageTransition className="mx-auto max-w-2xl px-4 py-16"><img src="/images/empty-cart.jpg" alt="" className="mx-auto mb-6 aspect-[4/3] w-full max-w-sm rounded-[var(--radius-lg)] object-cover" /><EmptyState title="Your cart is empty" text="Add a few favourites and they will wait for you here." action={<Link to="/shop"><Button>Browse the shop</Button></Link>} /></PageTransition>;
 
   return (
     <PageTransition className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
