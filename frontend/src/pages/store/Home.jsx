@@ -9,6 +9,7 @@ import { Button } from '../../components/ui/Button.jsx';
 import { ErrorState } from '../../components/ui/Feedback.jsx';
 import { headline } from '../../animations/variants.js';
 import { fmtMoney } from '../../utils/format.js';
+import { Faq, Gallery, GiftCta, HowItWorks, Marquee, Newsletter, OfferBanner, ServiceShowcase, Stats, Team, Testimonials, Visit, WhyUs } from '../../components/home/Sections.jsx';
 
 const Words = ({ text, offset = 0 }) => text.split(' ').map((w, i) => (
   <span key={i} className="mr-[0.25em] inline-block overflow-hidden align-bottom"><motion.span custom={i + offset} variants={headline} initial="hidden" animate="show" className="inline-block">{w}</motion.span></span>
@@ -24,34 +25,43 @@ export default function Home() {
 
   return (
     <PageTransition>
-      <section className="relative overflow-hidden border-b border-sage-300 bg-sage-100">
-        <div aria-hidden="true" className="floaty absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sage/40 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
-          <div>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 text-sm font-bold uppercase tracking-widest text-tomato-700">Professional salon care</motion.p>
-            <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl"><Words text="Salon results," /><br /><Words text="in your own routine." offset={2} /></h1>
-            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-6 max-w-md text-lg text-muted">The same hair, skin and nail products our stylists use every day, delivered to your door. Or book a visit.</motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-8 flex flex-wrap gap-3">
+      <section className="border-b border-sage-300">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:py-20">
+          <div className="flex flex-col justify-center md:col-span-6">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow mb-6">Marigold Studio · Salon &amp; shop</motion.p>
+            <h1 className="text-5xl leading-[1.04] sm:text-6xl lg:text-7xl"><Words text="Salon results," /><br /><em className="not-italic"><Words text="in your own" offset={2} /></em> <em><Words text="routine." offset={5} /></em></h1>
+            <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-8 max-w-md text-lg leading-relaxed text-muted">The same hair, skin and nail products our stylists use every day, delivered to your door. Or come and sit in the chair.</motion.p>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-10 flex flex-wrap items-center gap-6">
               <Link to="/shop"><Button size="lg">Shop products <ArrowRight size={18} /></Button></Link>
-              <Link to="/book"><Button size="lg" variant="outline">Book a service</Button></Link>
+              <Link to="/book" className="text-sm font-semibold uppercase tracking-[0.14em] underline decoration-tomato decoration-2 underline-offset-8 hover:text-tomato-700">Book a service</Link>
             </motion.div>
           </div>
-          <motion.div style={{ y }} className="relative">
-            <motion.img initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} src="/images/n11.jpg" alt="Marigold Studio hair and skin products" className="aspect-[4/3] w-full rounded-[var(--radius-lg)] object-cover shadow-pop" fetchPriority="high" />
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="floaty absolute -bottom-5 -left-3 rounded-[var(--radius-md)] bg-ink px-4 py-3 text-off shadow-pop"><p className="text-xs text-sage-300">Free shipping</p><p className="font-display font-bold">on orders over $60</p></motion.div>
+          <motion.div style={{ y }} className="relative md:col-span-6">
+            <motion.img initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} src="/images/n12.jpg" alt="Client with soft waves after a colour visit at Marigold Studio" className="aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover" fetchPriority="high" />
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-3 text-xs uppercase tracking-[0.18em] text-muted">Free shipping on orders over $60</motion.p>
           </motion.div>
         </div>
       </section>
 
-      <AnimatedSection className="mx-auto grid max-w-7xl gap-4 px-4 py-12 sm:grid-cols-3 sm:px-6">
+      <AnimatedSection className="mx-auto grid max-w-7xl divide-y divide-sage-300 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
         {[[Leaf, 'Salon-grade', 'Chosen and tested by our stylists'], [Truck, 'Fast delivery', 'Free over $60, tracked to your door'], [CalendarCheck, 'Book online', 'Pick a service, stylist and time']].map(([Icon, t, s]) => (
-          <Item key={t} className="flex items-center gap-4 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-5"><span className="grid h-11 w-11 place-items-center rounded-full bg-sage"><Icon size={20} /></span><div><h3 className="font-bold">{t}</h3><p className="text-sm text-muted">{s}</p></div></Item>
+          <Item key={t} className="flex items-center gap-4 py-8 sm:px-8 sm:first:pl-0"><Icon size={22} className="shrink-0 text-tomato" strokeWidth={1.5} /><div><h3 className="font-display text-lg">{t}</h3><p className="text-sm text-muted">{s}</p></div></Item>
+        ))}
+      </AnimatedSection>
+
+      <AnimatedSection className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-4 pb-4 sm:px-6">
+        {[['Hair', 'n14.jpg'], ['Skin', 'n16.jpg'], ['Nails', 'n19.jpg']].map(([c, img]) => (
+          <Item key={c}><Link to={`/shop?category=${c}`} className="group relative flex h-40 items-end justify-between overflow-hidden rounded-[var(--radius-lg)] p-5 text-off shadow-card sm:h-56">
+            <img src={`/images/${img}`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+            <span className="relative font-display text-2xl font-extrabold sm:text-3xl">{c}</span><ArrowRight size={20} className="relative transition-transform group-hover:translate-x-1" />
+          </Link></Item>
         ))}
       </AnimatedSection>
 
       {[['Best sellers', feat, 'Our stylists reach for these first'], ['New arrivals', fresh, 'Just landed on the shelf']].map(([title, st, sub]) => (
         <section key={title} className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <ScrollReveal className="mb-6 flex items-end justify-between gap-4"><div><h2 className="text-3xl font-extrabold">{title}</h2><p className="text-muted">{sub}</p></div><Link to="/shop" className="text-sm font-bold underline-offset-4 hover:underline">View all</Link></ScrollReveal>
+          <ScrollReveal className="mb-8 flex items-end justify-between gap-4 border-b border-sage-300 pb-5"><div><p className="eyebrow mb-1">{sub}</p><h2 className="text-4xl">{title}</h2></div><Link to="/shop" className="text-xs font-semibold uppercase tracking-[0.14em] underline decoration-tomato decoration-2 underline-offset-8 hover:text-tomato-700">View all</Link></ScrollReveal>
           {st.error && !st.data ? <ErrorState error={st.error} onRetry={st.reload} /> : (
             <AnimatedSection as="div" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {st.loading && !st.data ? Array.from({ length: 4 }, (_, i) => <ProductSkeleton key={i} />) : st.data.data.items.map((p) => <ProductCard key={p._id} product={p} />)}
@@ -73,6 +83,20 @@ export default function Home() {
           <img src="/images/n17.jpg" alt="Salon styling tools laid out" loading="lazy" className="h-full min-h-56 w-full object-cover" />
         </ScrollReveal>
       </section>
+
+      <Marquee />
+      <HowItWorks />
+      <OfferBanner />
+      <WhyUs />
+      <Stats />
+      <ServiceShowcase services={svc.data?.data.items || []} />
+      <Team />
+      <Testimonials />
+      <Gallery />
+      <GiftCta />
+      <Faq />
+      <Visit />
+      <Newsletter />
     </PageTransition>
   );
 }
