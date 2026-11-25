@@ -40,7 +40,11 @@ export default function Book() {
   return (
     <PageTransition className="mx-auto grid max-w-5xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1fr_20rem]">
       <div>
-        <h1 className="text-4xl font-extrabold">Book a service</h1><p className="mt-1 text-muted">Pick a service, your stylist and a time.</p>
+        <div className="relative mb-2 overflow-hidden rounded-[var(--radius-lg)] bg-ink text-off">
+          <img src="/images/n18.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/85 to-transparent" />
+          <div className="relative px-6 py-10"><h1 className="text-4xl font-extrabold">Book a service</h1><p className="mt-1 text-sage-300">Pick a service, your stylist and a time.</p></div>
+        </div>
         {!user ? (
           <div className="mt-8 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6"><p className="font-semibold">Sign in to book</p><p className="mb-4 text-sm text-muted">We need an account so you can manage or cancel your booking.</p><Link to="/login" state={{ from: '/book' }}><Button>Sign in</Button></Link></div>
         ) : services.loading || stylists.loading ? <div className="mt-8 space-y-4"><Skeleton className="h-12" /><Skeleton className="h-12" /><Skeleton className="h-12" /></div> : (
