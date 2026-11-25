@@ -64,7 +64,7 @@ export default function Shop() {
                   {items.map((p) => <ProductCard key={p._id} product={p} />)}
                 </motion.div>
               </AnimatePresence>
-              {items.length < total && <div className="mt-10 text-center"><Button variant="outline" loading={state.loading} onClick={() => setPage((p) => p + 1)}>Load more</Button></div>}
+              {items.length < total && <div className="mt-10 text-center"><Button variant="outline" loading={state.loading} onClick={() => setPage((p) => p + 1)}>Show more products</Button></div>}
             </>
           )}
       </div>
