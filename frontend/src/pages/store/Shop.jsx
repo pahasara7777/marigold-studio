@@ -58,7 +58,7 @@ export default function Shop() {
           state.loading && !state.data ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <ProductSkeleton key={i} />)}</div> :
           items.length === 0 ? <EmptyState title="No products found" text="Try a different category or clear the search." action={<Button variant="outline" onClick={() => { setQ(''); setMax(''); setSp({}); }}>Clear filters</Button>} /> : (
             <>
-              <p className="mb-4 text-sm text-muted">{total} product{total === 1 ? '' : 's'}</p>
+              <p className="eyebrow mb-6">{total} product{total === 1 ? '' : 's'}</p>
               <AnimatePresence mode="popLayout">
                 <motion.div key={category + sort + dq} variants={container()} initial="hidden" animate="show" className={cx('grid grid-cols-2 gap-4 transition-opacity md:grid-cols-3 lg:grid-cols-4', state.loading && 'opacity-60')}>
                   {items.map((p) => <ProductCard key={p._id} product={p} />)}
