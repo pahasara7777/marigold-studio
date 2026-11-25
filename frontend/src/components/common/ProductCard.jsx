@@ -38,7 +38,7 @@ export function WishlistButton({ id, className = '' }) {
     } catch (err) { toast.error(parseError(err).message); }
   };
   return (
-    <button onClick={click} aria-pressed={on} aria-label={on ? 'Remove from wishlist' : 'Add to wishlist'} className={`grid h-9 w-9 place-items-center rounded-full bg-off/90 hover:bg-off ${className}`}>
+    <button onClick={click} aria-pressed={on} aria-label={on ? 'Remove from wishlist' : 'Add to wishlist'} className={`grid h-9 w-9 place-items-center rounded-[var(--radius-md)] bg-off/90 hover:bg-off ${className}`}>
       <motion.span key={on} initial={{ scale: 0.6 }} animate={{ scale: 1 }}><Heart size={17} className={on ? 'fill-tomato text-tomato' : ''} /></motion.span>
     </button>
   );
