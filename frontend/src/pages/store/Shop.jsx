@@ -60,7 +60,7 @@ export default function Shop() {
             <>
               <p className="eyebrow mb-6">{total} product{total === 1 ? '' : 's'}</p>
               <AnimatePresence mode="popLayout">
-                <motion.div key={category + sort + dq} variants={container()} initial="hidden" animate="show" className={cx('grid grid-cols-2 gap-4 transition-opacity md:grid-cols-3 lg:grid-cols-4', state.loading && 'opacity-60')}>
+                <motion.div key={category + sort + dq} variants={container()} initial="hidden" animate="show" className={cx('grid grid-cols-2 gap-x-5 gap-y-10 transition-opacity md:grid-cols-3 lg:grid-cols-4', state.loading && 'opacity-60')}>
                   {items.map((p) => <ProductCard key={p._id} product={p} />)}
                 </motion.div>
               </AnimatePresence>
