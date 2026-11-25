@@ -63,7 +63,7 @@ function Card({ product }) {
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{product.brand}</p>
         <Link to={`/product/${product.slug}`} className="font-display text-lg font-normal leading-snug hover:underline">{product.name}</Link>
         <div className="mt-auto flex items-end justify-between pt-3">
-          <p className="flex items-baseline gap-2"><span className="text-lg font-bold">{fmtMoney(product.price)}</span>{sale && <s className="text-sm text-muted">{fmtMoney(product.compareAtPrice)}</s>}</p>
+          <p className="flex items-baseline gap-2"><span className="text-base font-semibold">{fmtMoney(product.price)}</span>{sale && <s className="text-sm text-muted">{fmtMoney(product.compareAtPrice)}</s>}</p>
           <button disabled={out} onClick={() => { add(product); toast.success(`${product.name} added to cart`); }} aria-label={`Add ${product.name} to cart`}
             className="grid h-10 w-10 place-items-center rounded-full bg-tomato text-off transition-colors hover:bg-tomato-700 disabled:cursor-not-allowed disabled:bg-sage-300 disabled:text-muted"><Plus size={20} /></button>
         </div>
