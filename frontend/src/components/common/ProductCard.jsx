@@ -50,7 +50,7 @@ function Card({ product }) {
   const out = product.stock < 1;
   const sale = product.compareAtPrice > product.price;
   return (
-    <motion.article variants={fadeUp} whileHover={hoverLift} className="group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 shadow-card">
+    <motion.article variants={fadeUp} whileHover={hoverLift} className="group relative flex flex-col">
       <Link to={`/product/${product.slug}`} className="block" aria-label={product.name}>
         <ProductImage product={product} className="aspect-square" />
       </Link>
