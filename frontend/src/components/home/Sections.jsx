@@ -105,3 +105,69 @@ export function OfferBanner() {
     </Wrap>
   );
 }
+
+/* 8. Services showcase: photo per service, matched by category (names come from the API) */
+const svcImg = {
+  'Signature Cut & Blow-dry': 'svc-cut.jpg', 'Full Colour': 'svc-colour.jpg', Balayage: 'svc-balayage.jpg', 'Keratin Smoothing': 'svc-keratin.jpg',
+  'Hydra Facial': 'svc-facial.jpg', 'Gel Manicure': 'svc-manicure.jpg', 'Aroma Massage': 'svc-massage.jpg',
+  Hair: 'svc-cut.jpg', Colour: 'svc-colour.jpg', Skin: 'svc-facial.jpg', Nails: 'svc-manicure.jpg', Spa: 'svc-massage.jpg',
+};
+export const ServiceShowcase = ({ services }) => services.length === 0 ? null : (
+  <Wrap>
+    <Head title="Our services" sub="Book a visit with one of our stylists" />
+    <AnimatedSection className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {services.slice(0, 8).map((s) => (
+        <Item key={s._id}><Link to="/book" className="group block overflow-hidden rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 shadow-card">
+          <div className="aspect-[4/5] overflow-hidden"><img src={`/images/${svcImg[s.name] || svcImg[s.category] || 'n18.jpg'}`} alt={s.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+          <div className="p-4"><h3 className="font-bold leading-tight">{s.name}</h3><p className="text-sm text-muted">{s.durationMin} min · from {fmtMoney(s.price)}</p></div>
+        </Link></Item>
+      ))}
+    </AnimatedSection>
+  </Wrap>
+);
+
+/* Team (placeholder names and roles: replace with your real staff and photos) */
+export const Team = () => (
+  <Wrap>
+    <Head title="Meet our stylists" sub="The people behind the chair" />
+    <AnimatedSection className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {[['Amara', 'Colour specialist', 'team-1.jpg'], ['Dev', 'Cut & styling', 'team-2.jpg'], ['Lena', 'Skin therapist', 'team-3.jpg'], ['Noor', 'Nail artist', 'team-4.jpg']].map(([n, r, img]) => (
+        <Item key={n} className="overflow-hidden rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 shadow-card"><img src={`/images/${img}`} alt={`${n}, ${r}`} loading="lazy" className="aspect-square w-full object-cover" /><div className="p-4"><h3 className="font-bold">{n}</h3><p className="text-sm text-muted">{r}</p></div></Item>
+      ))}
+    </AnimatedSection>
+  </Wrap>
+);
+
+/* 9. Testimonials carousel (auto-advancing, pauses on hover) */
+const reviews = [['Priya D.', 'The skin routine they put together cleared things up in a month. Love this place.', 'reviews-1.jpg'], ['Sofia M.', 'My hair has never felt this healthy. The stylist recommended exactly what I needed.', 'reviews-2.jpg'], ['Elena R.', 'Booking was effortless and the products arrived in two days. Highly recommend.', 'reviews-3.jpg']];
+export function Testimonials() {
+  const [i, setI] = useState(0);
+  const [hover, setHover] = useState(false);
+  useEffect(() => { if (hover) return; const id = setInterval(() => setI((x) => (x + 1) % reviews.length), 5000); return () => clearInterval(id); }, [hover]);
+  const [name, text, avatar] = reviews[i];
+  return (
+    <Wrap>
+      <Head title="Loved by our clients" />
+      <div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="mx-auto max-w-2xl rounded-[var(--radius-lg)] bg-sage-100 p-8 text-center" aria-live="polite">
+        <img src={`/images/${avatar}`} alt={name} className="mx-auto mb-3 h-16 w-16 rounded-full object-cover ring-2 ring-tomato" />
+        <p className="text-xl font-medium">{text}</p>
+        <div className="mt-3 flex justify-center text-tomato">{Array.from({ length: 5 }, (_, k) => <Star key={k} size={16} className="fill-current" />)}</div>
+        <p className="mt-1 text-sm font-bold">{name}</p>
+        <div className="mt-4 flex justify-center gap-2">{reviews.map((_, k) => <button key={k} onClick={() => setI(k)} aria-label={`Review ${k + 1}`} className={`h-2.5 rounded-full transition-all ${k === i ? 'w-6 bg-tomato' : 'w-2.5 bg-sage-300'}`} />)}</div>
+      </div>
+    </Wrap>
+  );
+}
+
+/* 10. Gallery */
+const shots = [['n18.jpg', 'Product wall in the studio', 'row-span-2'], ['n13.jpg', 'Our signature care trio', ''], ['l1.jpg', 'Blow-dry at the chair', 'row-span-2'], ['n15.jpg', 'Shampoo ritual at the basin', 'row-span-2'], ['n12.jpg', 'Soft waves after a colour visit', 'row-span-2'], ['n19.jpg', 'Gel manicure in rose clay', ''], ['l8.jpg', 'Shelves of salon products', ''], ['n14.jpg', 'Finishing oil treatment', '']];
+export const Gallery = () => (
+  <Wrap>
+    <Head title="Inside the studio" sub="A look at our work and space" />
+    <AnimatedSection className="grid auto-rows-[10rem] grid-cols-2 gap-3 md:auto-rows-[13rem] md:grid-cols-4">
+      {shots.map(([img, alt, span]) => (
+        <Item key={img} className={`overflow-hidden rounded-[var(--radius-md)] ${span}`}><img src={`/images/${img}`} alt={alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]" /></Item>
+      ))}
+    </AnimatedSection>
+  </Wrap>
+);
