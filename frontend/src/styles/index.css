@@ -55,3 +55,30 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Storefront "editorial luxe" theme: scoped so the admin keeps its own look ---------- */
+.store {
+  --color-off: #f4eee3;
+  --color-ink: #1b2a21;
+  --color-muted: #5b6358;
+  --color-sage: #b9c1a0;
+  --color-sage-50: #efe9db;
+  --color-sage-100: #e8e1cf;
+  --color-sage-300: #d6cdb6;
+  --color-sage-700: #3d5a45;
+  --color-tomato: #b4532f;
+  --color-tomato-50: #f3e3d9;
+  --color-tomato-100: #ecd2c3;
+  --color-tomato-700: #8f3e20;
+  --font-display: 'Fraunces', Georgia, serif;
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --shadow-card: 0 0 0 1px rgb(27 42 33 / 0.03);
+  --shadow-pop: 0 18px 40px rgb(27 42 33 / 0.16);
+  background: var(--color-off);
+  color: var(--color-ink);
+}
+.store h1, .store h2, .store h3 { font-weight: 400; letter-spacing: -0.02em; }
+.store h1 em, .store h2 em { font-style: italic; color: var(--color-tomato); }
+.store .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-tomato-700); }
