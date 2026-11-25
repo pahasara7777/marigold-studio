@@ -46,3 +46,62 @@ export function Marquee() {
     </div>
   );
 }
+
+/* 4. Animated stats counters */
+function Count({ to, suffix = '' }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+  const [n, setN] = useState(0);
+  useEffect(() => { if (inView) { const c = animate(0, to, { duration: 1.6, onUpdate: (v) => setN(Math.round(v)) }); return () => c.stop(); } }, [inView, to]);
+  return <span ref={ref}>{n.toLocaleString()}{suffix}</span>;
+}
+export const Stats = () => (
+  <div className="bg-ink text-off"><AnimatedSection className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 text-center sm:px-6 md:grid-cols-4">
+    {[[12000, '+', 'Happy clients'], [350, '+', 'Salon products'], [15, '', 'Expert stylists'], [9, '', 'Years of care']].map(([n, s, l]) => (
+      <Item key={l}><p className="font-display text-4xl font-extrabold text-sage sm:text-5xl"><Count to={n} suffix={s} /></p><p className="mt-1 text-sm text-sage-300">{l}</p></Item>
+    ))}
+  </AnimatedSection></div>
+);
+
+/* 5. How it works */
+export const HowItWorks = () => (
+  <Wrap>
+    <Head title="How it works" sub="From shelf to salon chair in three steps" />
+    <AnimatedSection className="grid gap-4 md:grid-cols-3">
+      {[['1', 'Pick your products', 'Browse by hair, skin or nails, or ask a stylist.'], ['2', 'Check out securely', 'Fast checkout with tracked, free shipping over $60.'], ['3', 'Book a visit', 'Choose a service, a stylist and a time that suits you.']].map(([n, t, s]) => (
+        <Item key={n} className="relative rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6"><span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-tomato font-display font-extrabold text-off">{n}</span><h3 className="text-lg font-bold">{t}</h3><p className="text-sm text-muted">{s}</p></Item>
+      ))}
+    </AnimatedSection>
+  </Wrap>
+);
+
+/* 6. Why choose us */
+export const WhyUs = () => (
+  <Wrap>
+    <Head title="Why Marigold Studio" />
+    <AnimatedSection className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[[Award, 'Award-winning team', 'Trained stylists with years of experience.'], [ShieldCheck, 'Safe formulas', 'Cruelty-free and carefully vetted ingredients.'], [HeartHandshake, 'Personal advice', 'Routines built around your hair and skin.'], [Truck, 'Tracked delivery', 'Know exactly when your order arrives.']].map(([I, t, s]) => (
+        <Item key={t} className="rounded-[var(--radius-lg)] bg-sage-100 p-6"><I className="mb-3 text-sage-700" size={26} /><h3 className="font-bold">{t}</h3><p className="text-sm text-muted">{s}</p></Item>
+      ))}
+    </AnimatedSection>
+  </Wrap>
+);
+
+/* 7. Offer banner with live countdown to month end */
+export function OfferBanner() {
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    const tick = () => { const d = new Date(); setLeft(new Date(d.getFullYear(), d.getMonth() + 1, 1) - d); };
+    tick(); const id = setInterval(tick, 1000); return () => clearInterval(id);
+  }, []);
+  const p = (n) => String(Math.floor(n)).padStart(2, '0');
+  const parts = [['Days', left / 864e5], ['Hrs', (left / 36e5) % 24], ['Min', (left / 6e4) % 60], ['Sec', (left / 1e3) % 60]];
+  return (
+    <Wrap>
+      <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-[var(--radius-lg)] bg-tomato p-8 text-off md:flex-row">
+        <div><p className="text-sm font-bold uppercase tracking-widest">Monthly offer</p><h2 className="text-3xl font-extrabold">Save 15% on any hair treatment</h2><p className="text-off/90">Ends when the month does.</p></div>
+        <div className="flex gap-3">{parts.map(([l, v]) => <div key={l} className="grid h-16 w-16 place-items-center rounded-[var(--radius-md)] bg-ink text-center"><div><p className="font-display text-xl font-extrabold leading-none">{p(v)}</p><p className="text-[10px] uppercase text-sage-300">{l}</p></div></div>)}</div>
+      </ScrollReveal>
+    </Wrap>
+  );
+}
