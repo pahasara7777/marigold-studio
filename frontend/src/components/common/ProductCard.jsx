@@ -74,5 +74,5 @@ function Card({ product }) {
 export const ProductCard = memo(Card);
 
 export const ProductSkeleton = () => (
-  <div className="overflow-hidden rounded-[var(--radius-lg)] border border-sage-300"><div className="skeleton aspect-square rounded-none" /><div className="space-y-2 p-4"><div className="skeleton h-3 w-1/3" /><div className="skeleton h-5 w-4/5" /><div className="skeleton h-6 w-1/3" /></div></div>
+  <div className="overflow-hidden"><div className="skeleton aspect-square rounded-none" /><div className="space-y-2 p-4"><div className="skeleton h-3 w-1/3" /><div className="skeleton h-5 w-4/5" /><div className="skeleton h-6 w-1/3" /></div></div>
 );
