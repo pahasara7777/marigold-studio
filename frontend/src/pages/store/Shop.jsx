@@ -55,7 +55,7 @@ export default function Shop() {
 
       <div className="mt-8" aria-live="polite">
         {state.error && !state.data ? <ErrorState error={state.error} onRetry={state.reload} /> :
-          state.loading && !state.data ? <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <ProductSkeleton key={i} />)}</div> :
+          state.loading && !state.data ? <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <ProductSkeleton key={i} />)}</div> :
           items.length === 0 ? <EmptyState title="No products found" text="Try a different category or clear the search." action={<Button variant="outline" onClick={() => { setQ(''); setMax(''); setSp({}); }}>Clear filters</Button>} /> : (
             <>
               <p className="eyebrow mb-6">{total} product{total === 1 ? '' : 's'}</p>
