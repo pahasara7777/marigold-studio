@@ -171,3 +171,60 @@ export const Gallery = () => (
     </AnimatedSection>
   </Wrap>
 );
+
+/* 11. Gift card CTA */
+export const GiftCta = () => (
+  <Wrap>
+    <ScrollReveal className="grid overflow-hidden rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 md:grid-cols-2">
+      <img src="/images/gift-box.jpg" alt="Studio gift box with a serum, oil and jar, dried orange and eucalyptus" loading="lazy" className="h-full min-h-56 w-full object-cover" />
+      <div className="flex flex-col items-start justify-center gap-4 p-8 sm:p-12">
+        <Gift size={32} className="text-tomato" /><h2 className="text-3xl font-extrabold">Give the gift of self-care</h2>
+        <p className="max-w-md text-muted">Studio gift cards work for any service or product. Ask in store or book a visit and mention a gift.</p>
+        <Link to="/shop?category=Gifts"><Button>Shop gift boxes <ArrowRight size={16} /></Button></Link>
+      </div>
+    </ScrollReveal>
+  </Wrap>
+);
+
+/* 12. FAQ accordion */
+export const Faq = () => (
+  <Wrap className="max-w-3xl">
+    <Head title="Questions, answered" />
+    <div className="space-y-2">
+      {[['How long does delivery take?', 'Most orders arrive in 2–4 working days, and shipping is free over $60.'], ['Can I return a product?', 'Yes, unopened products can be returned within 30 days.'], ['How do I book a service?', 'Use Book a service, choose your service, stylist and time, and confirm.'], ['Can I cancel or move my booking?', 'Yes, from your account page up to 24 hours before your slot.']].map(([q, a]) => (
+        <details key={q} className="group rounded-[var(--radius-md)] border border-sage-300 bg-white/50 p-4 open:bg-sage-50"><summary className="flex cursor-pointer list-none items-center justify-between font-bold">{q}<span className="text-xl transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p className="mt-2 text-sm text-muted">{a}</p></details>
+      ))}
+    </div>
+  </Wrap>
+);
+
+/* 13. Opening hours + contact */
+export const Visit = () => (
+  <Wrap>
+    <Head title="Visit the studio" />
+    <ScrollReveal className="mb-4"><img src="/images/about-studio.jpg" alt="Our sunlit studio with round mirrors and tan chairs" loading="lazy" className="aspect-[21/9] w-full rounded-[var(--radius-lg)] object-cover" /></ScrollReveal>
+    <AnimatedSection className="grid gap-4 md:grid-cols-3">
+      <Item className="rounded-[var(--radius-lg)] bg-sage-100 p-6"><Clock className="mb-2 text-sage-700" /><h3 className="font-bold">Opening hours</h3><ul className="mt-2 text-sm text-muted"><li>Mon–Fri: 9am – 7pm</li><li>Saturday: 9am – 5pm</li><li>Sunday: closed</li></ul></Item>
+      <Item className="rounded-[var(--radius-lg)] bg-sage-100 p-6"><MapPin className="mb-2 text-sage-700" /><h3 className="font-bold">Find us</h3><p className="mt-2 text-sm text-muted">12 Marigold Lane<br />Your City, 10001</p></Item>
+      <Item className="rounded-[var(--radius-lg)] bg-sage-100 p-6"><Phone className="mb-2 text-sage-700" /><h3 className="font-bold">Get in touch</h3><p className="mt-2 text-sm text-muted">hello@marigold.studio<br />(555) 010-2030</p></Item>
+    </AnimatedSection>
+  </Wrap>
+);
+
+/* 14. Newsletter signup (frontend-only until a mailing endpoint exists) */
+export function Newsletter() {
+  const toast = useToast();
+  const [email, setEmail] = useState('');
+  const submit = (e) => { e.preventDefault(); toast.success('Thanks for subscribing!'); setEmail(''); };
+  return (
+    <Wrap>
+      <ScrollReveal className="rounded-[var(--radius-lg)] bg-ink p-8 text-center text-off sm:p-12">
+        <Scissors className="mx-auto mb-3 text-sage" /><h2 className="text-3xl font-extrabold">Stay in the loop</h2><p className="mt-1 text-sage-300">Tips, offers and new arrivals. No spam.</p>
+        <form onSubmit={submit} className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row">
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-label="Email address" className="h-11 flex-1 rounded-[var(--radius-md)] px-4 text-ink" />
+          <Button type="submit" variant="sage">Subscribe</Button>
+        </form>
+      </ScrollReveal>
+    </Wrap>
+  );
+}
