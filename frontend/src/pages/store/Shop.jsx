@@ -41,7 +41,7 @@ export default function Shop() {
         <div className="hide-scroll flex gap-2 overflow-x-auto" role="tablist" aria-label="Categories">
           {CATS.map((c) => (
             <button key={c} role="tab" aria-selected={category === c} onClick={() => set('category', c === 'All' ? '' : c)} className={cx('relative h-10 shrink-0 px-4 text-xs font-semibold uppercase tracking-[0.14em]', category === c ? 'text-off' : 'hover:bg-sage-100')}>
-              {category === c && <motion.span layoutId="shop-cat" className="absolute inset-0 rounded-full bg-ink" />}<span className="relative">{c}</span>
+              {category === c && <motion.span layoutId="shop-cat" className="absolute inset-0 rounded-[var(--radius-md)] bg-ink" />}<span className="relative">{c}</span>
             </button>
           ))}
         </div>
