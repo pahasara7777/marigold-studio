@@ -48,7 +48,7 @@ export default function ProductPage() {
             </div>
             <Button size="lg" disabled={out} icon={ShoppingBag} className="flex-1 sm:min-w-56 sm:flex-none" onClick={() => { add(p, qty); toast.success(`${qty} × ${p.name} added to cart`); }}>Add to cart</Button>
           </div>
-          <p className="flex items-center gap-2 text-sm text-muted"><Truck size={16} /> Free shipping over $60. Tracked delivery.</p>
+          <ul className="space-y-2 border-t border-sage-300 pt-5 text-sm text-muted"><li className="flex items-center gap-2"><Truck size={16} /> Free shipping over $60. Tracked delivery.</li><li className="flex items-center gap-2"><RotateCcw size={16} /> 30-day returns on unopened products</li><li className="flex items-center gap-2"><ShieldCheck size={16} /> Salon-tested formulas</li></ul>
         </div>
       </div>
       {others.length > 0 && <section className="mt-16"><h2 className="mb-5 text-2xl font-extrabold">You may also like</h2><div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{others.map((x) => <ProductCard key={x._id} product={x} />)}</div></section>}
