@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Minus, Plus, ShoppingBag, Truck } from 'lucide-react';
+import { Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
 import { productApi } from '../../services/index.js';
 import { useApi } from '../../hooks/useApi.js';
 import { useCart } from '../../contexts/CartContext.jsx';
