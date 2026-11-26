@@ -35,7 +35,7 @@ export default function ProductPage() {
       <div className="grid gap-12 md:grid-cols-2 lg:gap-20">
         <div className="group relative"><ProductImage product={p} className="aspect-[4/5] rounded-[var(--radius-lg)]" /><WishlistButton id={p._id} className="absolute right-4 top-4" /></div>
         <div className="space-y-5">
-          <p className="text-sm font-bold uppercase tracking-wide text-muted">{p.brand}</p>
+          <p className="eyebrow">{p.brand}</p>
           <h1 className="text-4xl font-extrabold">{p.name}</h1>
           <p className="flex items-baseline gap-3"><span className="text-3xl font-bold">{fmtMoney(p.price)}</span>{sale && <><s className="text-muted">{fmtMoney(p.compareAtPrice)}</s><Badge tone="tomato">Save {fmtMoney(p.compareAtPrice - p.price)}</Badge></>}</p>
           <p className="text-muted">{p.description}</p>
