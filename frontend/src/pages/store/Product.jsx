@@ -51,7 +51,7 @@ export default function ProductPage() {
           <ul className="space-y-2 border-t border-sage-300 pt-5 text-sm text-muted"><li className="flex items-center gap-2"><Truck size={16} /> Free shipping over $60. Tracked delivery.</li><li className="flex items-center gap-2"><RotateCcw size={16} /> 30-day returns on unopened products</li><li className="flex items-center gap-2"><ShieldCheck size={16} /> Salon-tested formulas</li></ul><details className="group border-y border-sage-300 py-4"><summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-[0.14em]">Shipping &amp; returns<span className="text-xl transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary><p className="mt-3 text-sm text-muted">Most orders arrive in 2 to 4 working days. Unopened products can be returned within 30 days.</p></details>
         </div>
       </div>
-      {others.length > 0 && <section className="mt-16"><h2 className="mb-5 text-2xl font-extrabold">You may also like</h2><div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{others.map((x) => <ProductCard key={x._id} product={x} />)}</div></section>}
+      {others.length > 0 && <section className="mt-16"><h2 className="mb-8 border-b border-sage-300 pb-4 text-3xl">You may also like</h2><div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{others.map((x) => <ProductCard key={x._id} product={x} />)}</div></section>}
     </PageTransition>
   );
 }
