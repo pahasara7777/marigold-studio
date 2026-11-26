@@ -20,7 +20,7 @@ export default function ProductPage() {
   const toast = useToast();
   const [qty, setQty] = useState(1);
 
-  if (state.loading && !state.data) return <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2"><Skeleton className="aspect-square" /><div className="space-y-4"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-10 w-4/5" /><Skeleton className="h-24" /></div></div>;
+  if (state.loading && !state.data) return <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2"><Skeleton className="aspect-[4/5]" /><div className="space-y-4"><Skeleton className="h-6 w-1/3" /><Skeleton className="h-10 w-4/5" /><Skeleton className="h-24" /></div></div>;
   if (state.error?.status === 404) return <NotFound />;
   if (state.error && !state.data) return <div className="mx-auto max-w-xl px-4 py-16"><ErrorState error={state.error} onRetry={state.reload} /></div>;
 
