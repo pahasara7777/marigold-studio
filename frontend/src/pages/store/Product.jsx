@@ -46,7 +46,7 @@ export default function ProductPage() {
               <span className="w-8 text-center font-bold" aria-live="polite">{qty}</span>
               <button className="grid h-12 w-11 place-items-center disabled:opacity-40" disabled={qty >= p.stock} onClick={() => setQty((q) => q + 1)} aria-label="Increase"><Plus size={16} /></button>
             </div>
-            <Button size="lg" disabled={out} icon={ShoppingBag} className="flex-1 sm:flex-none" onClick={() => { add(p, qty); toast.success(`${qty} × ${p.name} added to cart`); }}>Add to cart</Button>
+            <Button size="lg" disabled={out} icon={ShoppingBag} className="flex-1 sm:min-w-56 sm:flex-none" onClick={() => { add(p, qty); toast.success(`${qty} × ${p.name} added to cart`); }}>Add to cart</Button>
           </div>
           <p className="flex items-center gap-2 text-sm text-muted"><Truck size={16} /> Free shipping over $60. Tracked delivery.</p>
         </div>
