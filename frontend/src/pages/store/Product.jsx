@@ -39,7 +39,7 @@ export default function ProductPage() {
           <h1 className="text-4xl leading-tight sm:text-5xl">{p.name}</h1>
           <p className="flex items-baseline gap-3"><span className="font-display text-3xl">{fmtMoney(p.price)}</span>{sale && <><s className="text-muted">{fmtMoney(p.compareAtPrice)}</s><Badge tone="tomato">Save {fmtMoney(p.compareAtPrice - p.price)}</Badge></>}</p>
           <p className="text-lg leading-relaxed text-muted">{p.description}</p>
-          <p className="text-sm font-semibold">{out ? <span className="text-tomato-700">Sold out</span> : p.stock <= p.lowStockThreshold ? <span className="text-tomato-700">Only {p.stock} left</span> : <span className="text-sage-700">In stock</span>}</p>
+          <p className="text-sm font-semibold">{out ? <span className="text-tomato-700">Sold out</span> : p.stock <= p.lowStockThreshold ? <span className="text-tomato-700">Only {p.stock} left</span> : <span className="inline-flex items-center gap-1.5 text-sage-700"><span className="h-1.5 w-1.5 rounded-full bg-sage-700" />In stock</span>}</p>
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex h-12 items-center rounded-[var(--radius-md)] border border-sage-300" role="group" aria-label="Quantity">
               <button className="grid h-12 w-11 place-items-center disabled:opacity-40" disabled={qty <= 1} onClick={() => setQty((q) => q - 1)} aria-label="Decrease"><Minus size={16} /></button>
