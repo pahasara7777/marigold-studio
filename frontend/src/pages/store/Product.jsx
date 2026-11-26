@@ -31,7 +31,7 @@ export default function ProductPage() {
 
   return (
     <PageTransition className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted"><Link to="/shop" className="hover:underline">Shop</Link> / <Link to={`/shop?category=${p.category}`} className="hover:underline">{p.category}</Link> / <span className="text-ink">{p.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase tracking-[0.14em] text-muted"><Link to="/shop" className="hover:underline">Shop</Link> / <Link to={`/shop?category=${p.category}`} className="hover:underline">{p.category}</Link> / <span className="text-ink">{p.name}</span></nav>
       <div className="grid gap-10 md:grid-cols-2">
         <div className="group relative"><ProductImage product={p} className="aspect-square rounded-[var(--radius-lg)] border border-sage-300" /><WishlistButton id={p._id} className="absolute right-4 top-4" /></div>
         <div className="space-y-5">
