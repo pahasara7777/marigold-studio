@@ -67,7 +67,7 @@ export default function Checkout() {
           </section>
           {formError && <p role="alert" className="rounded-[var(--radius-md)] bg-tomato-50 p-3 text-sm font-semibold text-tomato-700">{formError}</p>}
         </div>
-        <aside className="h-fit space-y-3 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6 shadow-card">
+        <aside className="h-fit space-y-4 bg-sage-100 p-6 lg:sticky lg:top-24">
           <h2 className="text-xl font-bold">Order</h2>
           <ul className="space-y-1 text-sm">{cart.lines.map((l) => <li key={l._id} className="flex justify-between gap-3"><span className="truncate">{l.qty} × {l.name}</span><span>{fmtMoney(l.price * l.qty)}</span></li>)}</ul>
           <dl className="space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{cart.shipping ? fmtMoney(cart.shipping) : 'Free'}</dd></div><div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{fmtMoney(cart.total)}</dd></div></dl>
