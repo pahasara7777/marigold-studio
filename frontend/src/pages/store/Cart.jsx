@@ -46,7 +46,7 @@ export default function Cart() {
         </div>
         <aside className="h-fit space-y-4 bg-sage-100 p-6 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl">Summary</h2>
-          <dl className="space-y-2 text-sm"><div className="flex justify-between"><dt>Subtotal</dt><dd>{fmtMoney(subtotal)}</dd></div><div className="flex justify-between"><dt>Shipping</dt><dd>{shipping ? fmtMoney(shipping) : 'Free'}</dd></div><div className="flex justify-between border-t border-sage-300 pt-3 text-lg font-bold"><dt>Total</dt><dd>{fmtMoney(total)}</dd></div></dl>
+          <dl className="space-y-2 text-sm"><div className="flex justify-between"><dt>Subtotal</dt><dd>{fmtMoney(subtotal)}</dd></div><div className="flex justify-between"><dt>Shipping</dt><dd>{shipping ? fmtMoney(shipping) : 'Free'}</dd></div><div className="flex justify-between border-t border-sage-300 pt-3 font-display text-xl"><dt>Total</dt><dd>{fmtMoney(total)}</dd></div></dl>
           <Link to="/checkout" className="block"><Button size="lg" className="w-full">Checkout</Button></Link>
           <p className="text-xs text-muted">Final prices and stock are confirmed when you place the order.</p>
         </aside>
