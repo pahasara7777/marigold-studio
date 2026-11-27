@@ -29,7 +29,7 @@ export default function Cart() {
                 <motion.li key={l._id} layout exit={{ opacity: 0, height: 0 }} className="flex gap-4 overflow-hidden py-5">
                   <Link to={`/product/${l.slug}`} className="h-28 w-28 shrink-0"><ProductImage product={l} className="h-28 w-28 rounded-[var(--radius-md)]" /></Link>
                   <div className="flex flex-1 flex-col justify-between">
-                    <div className="flex justify-between gap-3"><div><p className="text-xs font-semibold uppercase text-muted">{l.brand}</p><Link to={`/product/${l.slug}`} className="font-display font-bold hover:underline">{l.name}</Link></div><p className="font-bold">{fmtMoney(l.price * l.qty)}</p></div>
+                    <div className="flex justify-between gap-3"><div><p className="text-xs font-semibold uppercase text-muted">{l.brand}</p><Link to={`/product/${l.slug}`} className="font-display text-lg hover:underline">{l.name}</Link></div><p className="font-bold">{fmtMoney(l.price * l.qty)}</p></div>
                     <div className="flex items-center justify-between">
                       <div className="flex h-10 items-center rounded-[var(--radius-md)] border border-sage-300" role="group" aria-label={`Quantity for ${l.name}`}>
                         <button className="grid h-10 w-9 place-items-center disabled:opacity-40" disabled={l.qty <= 1} onClick={() => setQty(l._id, l.qty - 1)} aria-label="Decrease"><Minus size={14} /></button>
