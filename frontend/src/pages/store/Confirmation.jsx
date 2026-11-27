@@ -20,7 +20,7 @@ export default function Confirmation() {
             <div><p className="eyebrow mb-2">Order confirmed</p><h1 className="text-5xl">Thank you for your order</h1><p className="mt-1 text-muted">Order <b className="text-ink">{order.number}</b> <Badge tone={statusTone(order.status)}>{order.status}</Badge></p></div>
             <div className="border-y border-sage-300 py-6 text-left">
               <ul className="space-y-2 text-sm">{order.items.map((l) => <li key={l.product} className="flex justify-between"><span>{l.qty} × {l.name}</span><span>{fmtMoney(l.price * l.qty)}</span></li>)}</ul>
-              <dl className="mt-4 space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{order.shipping ? fmtMoney(order.shipping) : 'Free'}</dd></div><div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{fmtMoney(order.total)}</dd></div></dl>
+              <dl className="mt-4 space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{order.shipping ? fmtMoney(order.shipping) : 'Free'}</dd></div><div className="flex justify-between font-display text-xl"><dt>Total</dt><dd>{fmtMoney(order.total)}</dd></div></dl>
               <p className="mt-4 text-sm text-muted">Delivering to {order.address?.line1}, {order.address?.city}.</p>
             </div>
             <div className="flex justify-center gap-3"><Link to="/account/orders"><Button variant="outline">View my orders</Button></Link><Link to="/shop"><Button>Keep shopping</Button></Link></div>
