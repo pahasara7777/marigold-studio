@@ -27,7 +27,7 @@ export default function Cart() {
             <AnimatePresence initial={false}>
               {lines.map((l) => (
                 <motion.li key={l._id} layout exit={{ opacity: 0, height: 0 }} className="flex gap-4 overflow-hidden py-5">
-                  <Link to={`/product/${l.slug}`} className="h-24 w-24 shrink-0"><ProductImage product={l} className="h-24 w-24 rounded-[var(--radius-md)]" /></Link>
+                  <Link to={`/product/${l.slug}`} className="h-28 w-28 shrink-0"><ProductImage product={l} className="h-28 w-28 rounded-[var(--radius-md)]" /></Link>
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex justify-between gap-3"><div><p className="text-xs font-semibold uppercase text-muted">{l.brand}</p><Link to={`/product/${l.slug}`} className="font-display font-bold hover:underline">{l.name}</Link></div><p className="font-bold">{fmtMoney(l.price * l.qty)}</p></div>
                     <div className="flex items-center justify-between">
