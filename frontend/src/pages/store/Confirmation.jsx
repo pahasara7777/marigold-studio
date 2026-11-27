@@ -23,7 +23,7 @@ export default function Confirmation() {
               <dl className="mt-4 space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{order.shipping ? fmtMoney(order.shipping) : 'Free'}</dd></div><div className="flex justify-between font-display text-xl"><dt>Total</dt><dd>{fmtMoney(order.total)}</dd></div></dl>
               <p className="mt-4 text-sm text-muted">Delivering to {order.address?.line1}, {order.address?.city}.</p>
             </div>
-            <div className="flex justify-center gap-3"><Link to="/account/orders"><Button variant="outline">View my orders</Button></Link><Link to="/shop"><Button>Keep shopping</Button></Link></div>
+            <ol className="grid gap-3 text-left text-sm sm:grid-cols-3">{[['1', 'We pack your order'], ['2', 'It ships with tracking'], ['3', 'Delivered to your door']].map(([n, t]) => <li key={n} className="flex items-center gap-3 bg-sage-100 p-4"><span className="font-display text-2xl text-tomato">{n}</span>{t}</li>)}</ol><div className="flex justify-center gap-3"><Link to="/account/orders"><Button variant="outline">View my orders</Button></Link><Link to="/shop"><Button>Keep shopping</Button></Link></div>
           </div>
         )}
       </StateView>
