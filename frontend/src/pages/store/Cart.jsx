@@ -36,7 +36,7 @@ export default function Cart() {
                         <span className="w-7 text-center text-sm font-bold">{l.qty}</span>
                         <button className="grid h-10 w-9 place-items-center disabled:opacity-40" disabled={l.qty >= l.stock} onClick={() => setQty(l._id, l.qty + 1)} aria-label="Increase"><Plus size={14} /></button>
                       </div>
-                      <button onClick={() => remove(l._id)} className="flex items-center gap-1 text-sm font-semibold text-tomato-700 hover:underline"><Trash2 size={15} />Remove</button>
+                      <button onClick={() => remove(l._id)} className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-tomato-700 hover:underline"><Trash2 size={15} />Remove</button>
                     </div>
                   </div>
                 </motion.li>
