@@ -21,7 +21,7 @@ export default function Cart() {
         <div>
           <div className="mb-5 border-y border-sage-300 py-4">
             <p className="text-sm font-semibold">{left > 0 ? `Add ${fmtMoney(left)} more for free shipping` : 'You have free shipping'}</p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-sage-100"><motion.div className="h-full bg-tomato" animate={{ width: `${Math.min(100, (subtotal / freeFrom) * 100)}%` }} /></div>
+            <div className="mt-2 h-1 overflow-hidden bg-sage-100"><motion.div className="h-full bg-tomato" animate={{ width: `${Math.min(100, (subtotal / freeFrom) * 100)}%` }} /></div>
           </div>
           <ul className="divide-y divide-sage-300 border-y border-sage-300">
             <AnimatePresence initial={false}>
