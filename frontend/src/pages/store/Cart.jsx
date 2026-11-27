@@ -19,7 +19,7 @@ export default function Cart() {
       <p className="eyebrow mb-2">Shopping bag</p><h1 className="text-5xl">Your cart</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
-          <div className="mb-5 rounded-[var(--radius-md)] border border-sage-300 bg-white/50 p-4">
+          <div className="mb-5 border-y border-sage-300 py-4">
             <p className="text-sm font-semibold">{left > 0 ? `Add ${fmtMoney(left)} more for free shipping` : 'You have free shipping'}</p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-sage-100"><motion.div className="h-full bg-tomato" animate={{ width: `${Math.min(100, (subtotal / freeFrom) * 100)}%` }} /></div>
           </div>
