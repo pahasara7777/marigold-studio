@@ -42,7 +42,7 @@ export default function Cart() {
                 </motion.li>
               ))}
             </AnimatePresence>
-          </ul>
+          </ul><Link to="/shop" className="mt-6 inline-block text-xs font-semibold uppercase tracking-[0.14em] underline decoration-tomato decoration-2 underline-offset-8 hover:text-tomato-700">&larr; Continue shopping</Link>
         </div>
         <aside className="h-fit space-y-3 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6 shadow-card">
           <h2 className="text-xl font-bold">Summary</h2>
