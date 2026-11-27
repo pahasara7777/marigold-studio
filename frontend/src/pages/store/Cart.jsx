@@ -16,7 +16,7 @@ export default function Cart() {
 
   return (
     <PageTransition className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="text-4xl font-extrabold">Your cart</h1>
+      <p className="eyebrow mb-2">Shopping bag</p><h1 className="text-5xl">Your cart</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
           <div className="mb-5 rounded-[var(--radius-md)] border border-sage-300 bg-white/50 p-4">
