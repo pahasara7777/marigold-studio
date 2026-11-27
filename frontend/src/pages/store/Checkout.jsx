@@ -57,7 +57,7 @@ export default function Checkout() {
           <section><h2 className="mb-3 font-display text-2xl">Payment</h2>
             <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Payment method">
               {PAY.map(([v, label, Icon, hint]) => (
-                <label key={v} className={cx('cursor-pointer rounded-[var(--radius-md)] border p-4 transition-colors', payment === v ? 'border-ink bg-sage-100' : 'border-sage-300 hover:bg-sage-50')}>
+                <label key={v} className={cx('cursor-pointer rounded-[var(--radius-md)] border p-4 transition-colors', payment === v ? 'border-ink bg-sage-100 ring-1 ring-ink' : 'border-sage-300 hover:bg-sage-50')}>
                   <input type="radio" value={v} className="sr-only" {...register('payment')} onChange={() => setValue('payment', v)} />
                   <Icon size={20} /><p className="mt-2 text-sm font-bold">{label}</p><p className="text-xs text-muted">{hint}</p>
                 </label>
