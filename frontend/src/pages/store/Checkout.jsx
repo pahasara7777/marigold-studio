@@ -12,6 +12,7 @@ import { checkoutSchema } from '../../validations/index.js';
 import { Input } from '../../components/forms/Fields.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { PageTransition } from '../../components/common/Animated.jsx';
+import { ProductImage } from '../../components/common/ProductCard.jsx';
 import { fmtMoney, cx } from '../../utils/format.js';
 
 const PAY = [['card', 'Card', CreditCard, 'Pay securely now'], ['wallet', 'Wallet', Wallet, 'Use your wallet balance'], ['cod', 'Cash on delivery', Banknote, 'Pay when it arrives']];
