@@ -71,7 +71,7 @@ export default function Checkout() {
         <aside className="h-fit space-y-4 bg-sage-100 p-6 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl">Order</h2>
           <ul className="space-y-1 text-sm">{cart.lines.map((l) => <li key={l._id} className="flex items-center gap-3"><ProductImage product={l} className="h-12 w-12 shrink-0 rounded-[var(--radius-md)]" /><span className="flex-1 truncate">{l.qty} × {l.name}</span><span>{fmtMoney(l.price * l.qty)}</span></li>)}</ul>
-          <dl className="space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{cart.shipping ? fmtMoney(cart.shipping) : 'Free'}</dd></div><div className="flex justify-between text-lg font-bold"><dt>Total</dt><dd>{fmtMoney(cart.total)}</dd></div></dl>
+          <dl className="space-y-1 border-t border-sage-300 pt-3 text-sm"><div className="flex justify-between"><dt>Shipping</dt><dd>{cart.shipping ? fmtMoney(cart.shipping) : 'Free'}</dd></div><div className="flex justify-between font-display text-xl"><dt>Total</dt><dd>{fmtMoney(cart.total)}</dd></div></dl>
           <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>Place order</Button>
         </aside>
       </form>
