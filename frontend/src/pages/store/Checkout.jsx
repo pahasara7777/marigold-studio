@@ -50,11 +50,11 @@ export default function Checkout() {
       <p className="eyebrow mb-2">Secure checkout</p><h1 className="text-5xl">Checkout</h1>
       <form onSubmit={handleSubmit(submit)} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-8">
-          <section className="space-y-4"><h2 className="text-xl font-bold">Delivery address</h2>
+          <section className="space-y-4"><h2 className="font-display text-2xl">Delivery address</h2>
             <Input label="Street address" autoComplete="street-address" error={errors.line1?.message} {...register('line1')} />
             <div className="grid gap-4 sm:grid-cols-2"><Input label="City" autoComplete="address-level2" error={errors.city?.message} {...register('city')} /><Input label="Postcode" autoComplete="postal-code" error={errors.postcode?.message} {...register('postcode')} /></div>
           </section>
-          <section><h2 className="mb-3 text-xl font-bold">Payment</h2>
+          <section><h2 className="mb-3 font-display text-2xl">Payment</h2>
             <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Payment method">
               {PAY.map(([v, label, Icon, hint]) => (
                 <label key={v} className={cx('cursor-pointer rounded-[var(--radius-md)] border p-4 transition-colors', payment === v ? 'border-ink bg-sage-100' : 'border-sage-300 hover:bg-sage-50')}>
