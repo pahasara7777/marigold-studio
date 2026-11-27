@@ -47,7 +47,7 @@ export default function Checkout() {
 
   return (
     <PageTransition className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-4xl font-extrabold">Checkout</h1>
+      <p className="eyebrow mb-2">Secure checkout</p><h1 className="text-5xl">Checkout</h1>
       <form onSubmit={handleSubmit(submit)} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-8">
           <section className="space-y-4"><h2 className="text-xl font-bold">Delivery address</h2>
