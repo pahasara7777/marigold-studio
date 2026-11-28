@@ -99,7 +99,7 @@ export default function Account() {
   return (
     <PageTransition className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <p className="eyebrow mb-2">Your account</p><h1 className="text-5xl">Hello, {user.name.split(' ')[0]}</h1>
-      <nav className="hide-scroll mt-6 flex gap-2 overflow-x-auto border-b border-sage-300 pb-3" aria-label="Account">
+      <nav className="hide-scroll mt-6 flex gap-6 overflow-x-auto border-b border-sage-300" aria-label="Account">
         {TABS.map(([to, label]) => <NavLink key={label} to={`/account/${to}`.replace(/\/$/, '') || '/account'} end className={({ isActive }) => cx('shrink-0 border-b-2 px-1 py-2 text-xs font-semibold uppercase tracking-[0.14em]', isActive ? 'border-tomato text-ink' : 'border-transparent text-muted hover:text-ink')}>{label}</NavLink>)}
       </nav>
       <div className="mt-8">
