@@ -98,7 +98,7 @@ export default function Account() {
   const { user } = useAuth();
   return (
     <PageTransition className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <h1 className="text-4xl font-extrabold">Hello, {user.name.split(' ')[0]}</h1>
+      <p className="eyebrow mb-2">Your account</p><h1 className="text-5xl">Hello, {user.name.split(' ')[0]}</h1>
       <nav className="hide-scroll mt-6 flex gap-2 overflow-x-auto border-b border-sage-300 pb-3" aria-label="Account">
         {TABS.map(([to, label]) => <NavLink key={label} to={`/account/${to}`.replace(/\/$/, '') || '/account'} end className={({ isActive }) => cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold', isActive ? 'bg-ink text-off' : 'bg-sage-100 hover:bg-sage-300')}>{label}</NavLink>)}
       </nav>
