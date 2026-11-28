@@ -28,7 +28,7 @@ function Orders() {
       {(d) => (
         <ul className="space-y-3">{d.data.items.map((o) => (
           <li key={o._id} className="border border-sage-300 p-5 transition-colors hover:bg-sage-50">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><Link to={`/order/${o._id}`} className="font-bold hover:underline">{o.number}</Link><p className="text-sm text-muted">{fmtDate(o.createdAt)}</p></div><div className="flex items-center gap-3"><Badge tone={statusTone(o.status)}>{o.status}</Badge><b>{fmtMoney(o.total)}</b></div></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><Link to={`/order/${o._id}`} className="font-display text-lg hover:underline">{o.number}</Link><p className="text-sm text-muted">{fmtDate(o.createdAt)}</p></div><div className="flex items-center gap-3"><Badge tone={statusTone(o.status)}>{o.status}</Badge><b>{fmtMoney(o.total)}</b></div></div>
             <p className="mt-2 truncate text-sm text-muted">{o.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
             {['pending', 'paid', 'packed'].includes(o.status) && <Button variant="ghost" size="sm" className="mt-2 text-tomato-700" onClick={() => cancel(o._id)}>Cancel order</Button>}
           </li>
