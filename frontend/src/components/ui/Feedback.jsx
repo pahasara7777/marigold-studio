@@ -15,7 +15,7 @@ export const LoadingAnimation = ({ label = 'Loading' }) => (
 export const EmptyState = ({ title = 'Nothing here yet', text, action }) => (
   <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-dashed border-sage-300 px-6 py-14 text-center">
     <span className="grid h-12 w-12 place-items-center rounded-full bg-sage-100"><Inbox size={22} /></span>
-    <h3 className="text-lg font-bold">{title}</h3>
+    <h3 className="font-display text-xl">{title}</h3>
     {text && <p className="max-w-sm text-sm text-muted">{text}</p>}
     {action}
   </motion.div>
