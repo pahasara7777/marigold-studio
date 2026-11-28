@@ -63,7 +63,7 @@ export default function Auth({ mode }) {
               {mode !== 'forgot' && <PasswordInput label={mode === 'reset' ? 'New password' : 'Password'} meter={mode !== 'login'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={watch('password')} error={errors.password?.message} {...register('password')} />}
               {formError && <p role="alert" className="rounded-[var(--radius-md)] bg-tomato-50 p-3 text-sm font-semibold text-tomato-700">{formError}</p>}
               <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>{cta}</Button>
-              {mode === 'login' && <p className="text-sm"><Link to="/forgot-password" className="font-semibold underline">Forgot password?</Link></p>}
+              {mode === 'login' && <p className="text-sm"><Link to="/forgot-password" className="font-semibold underline decoration-tomato decoration-2 underline-offset-4">Forgot password?</Link></p>}
             </motion.form>
           )}
         </AnimatePresence>
