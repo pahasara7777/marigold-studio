@@ -50,7 +50,7 @@ export default function Auth({ mode }) {
     <PageTransition className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-20">
       <img src="/images/svc-balayage.jpg" alt="" className="hidden aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover md:block" />
       <div className="mx-auto w-full max-w-md">
-        <h1 className="text-4xl font-extrabold">{title}</h1><p className="mt-2 text-muted">{sub}</p>
+        <p className="eyebrow mb-3">Marigold Studio</p><h1 className="text-5xl">{title}</h1><p className="mt-2 text-muted">{sub}</p>
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 space-y-4 rounded-[var(--radius-lg)] bg-sage-100 p-6" role="status">
