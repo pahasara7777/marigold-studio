@@ -11,11 +11,12 @@ import { AnnouncementBar, BackToTop } from '../home/Sections.jsx';
 
 const links = [['/shop', 'Shop'], ['/book', 'Book a service'], ['/shop?category=Hair', 'Hair'], ['/shop?category=Skin', 'Skin']];
 
-export const Logo = ({ dark }) => (
-  <Link to="/" className="flex items-center gap-2 font-display text-xl font-medium tracking-tight" aria-label="Marigold Studio home">
-    <span className={cx('grid h-8 w-8 place-items-center rounded-full text-sm', dark ? 'bg-sage text-ink' : 'bg-tomato text-off')}>M</span> Marigold Studio
+export const Logo = () => (
+  <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-medium tracking-tight" aria-label="Marigold Studio home">
+    <img src="/images/logo-mark.png" alt="" className="h-9 w-9 rounded-[var(--radius-md)]" /> Marigold Studio
   </Link>
 );
+
 
 function AccountMenu() {
   const { user, logout, isStaff } = useAuth();
@@ -92,7 +93,7 @@ export default function StoreLayout() {
       <BackToTop />
       <footer className="mt-20 bg-ink text-off">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-          <div className="space-y-4 md:col-span-2"><Logo dark /><p className="max-w-sm text-sm leading-relaxed text-sage-300">Professional hair, skin and nail care from the products our stylists use every day.</p><Link to="/book" className="inline-flex h-10 items-center rounded-[var(--radius-md)] bg-tomato px-4 text-sm font-bold text-off transition-colors hover:bg-tomato-700">Book a visit</Link></div>
+          <div className="space-y-4 md:col-span-2"><img src="/images/logo.jpg" alt="Marigold Studio Saloon" className="h-44 w-44 rounded-[var(--radius-md)]" /><p className="max-w-sm text-sm leading-relaxed text-sage-300">Professional hair, skin and nail care from the products our stylists use every day.</p><Link to="/book" className="inline-flex h-10 items-center rounded-[var(--radius-md)] bg-tomato px-4 text-sm font-bold text-off transition-colors hover:bg-tomato-700">Book a visit</Link></div>
           <div><h3 className="mb-3 text-sm font-bold">Shop</h3><ul className="space-y-2 text-sm text-sage-300">{['Hair', 'Skin', 'Nails'].map((c) => <li key={c}><Link className="hover:text-off" to={`/shop?category=${c}`}>{c}</Link></li>)}</ul></div>
           <div><h3 className="mb-3 text-sm font-bold">Studio</h3><ul className="space-y-2 text-sm text-sage-300"><li><Link className="hover:text-off" to="/book">Book a service</Link></li><li><Link className="hover:text-off" to="/account">My account</Link></li></ul></div>
         </div>
