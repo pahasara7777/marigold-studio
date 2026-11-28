@@ -9,7 +9,7 @@ const base = 'h-12 w-full rounded-[var(--radius-md)] border bg-transparent px-3.
 export function Field({ label, error, hint, children, htmlFor }) {
   return (
     <div className="space-y-1.5">
-      {label && <label htmlFor={htmlFor} className="text-sm font-semibold">{label}</label>}
+      {label && <label htmlFor={htmlFor} className="text-xs font-semibold uppercase tracking-[0.14em]">{label}</label>}
       {children}
       <AnimatePresence mode="wait" initial={false}>
         {error ? (
