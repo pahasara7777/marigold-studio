@@ -68,7 +68,7 @@ export default function Auth({ mode }) {
           )}
         </AnimatePresence>
         <p className="mt-6 text-sm text-muted">
-          {mode === 'login' ? <>New here? <Link to="/register" className="font-bold text-ink underline">Create an account</Link></> : <>Have an account? <Link to="/login" className="font-bold text-ink underline">Sign in</Link></>}
+          {mode === 'login' ? <>New here? <Link to="/register" className="font-bold text-ink underline decoration-tomato decoration-2 underline-offset-4">Create an account</Link></> : <>Have an account? <Link to="/login" className="font-bold text-ink underline decoration-tomato decoration-2 underline-offset-4">Sign in</Link></>}
         </p>
       </div>
     </PageTransition>
