@@ -77,7 +77,7 @@ function Profile() {
       <form onSubmit={p.handleSubmit(saveProfile)} className="space-y-4 border border-sage-300 p-6" noValidate>
         <h2 className="font-display text-2xl">Profile</h2>
         <Input label="Name" error={p.formState.errors.name?.message} {...p.register('name')} /><Input label="Email" value={user.email} disabled readOnly /><Input label="Phone" error={p.formState.errors.phone?.message} {...p.register('phone')} />
-        <p className="text-sm text-muted">{user.loyaltyPoints || 0} loyalty points</p>
+        <p className="eyebrow">{user.loyaltyPoints || 0} loyalty points</p>
         <Button type="submit" loading={p.formState.isSubmitting}>Save changes</Button>
       </form>
       <div className="space-y-4 border border-sage-300 p-6">
