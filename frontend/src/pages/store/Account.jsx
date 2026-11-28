@@ -56,7 +56,7 @@ function Bookings() {
   return (
     <StateView state={state} skeleton={<Skeleton className="h-40" />} isEmpty={(d) => !d.data.items.length} empty={<EmptyState title="No bookings" text="Book a service and it will appear here." action={<Link to="/book"><Button>Book now</Button></Link>} />}>
       {(d) => <ul className="space-y-3">{d.data.items.map((b) => (
-        <li key={b._id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-5">
+        <li key={b._id} className="flex flex-wrap items-center justify-between gap-3 border border-sage-300 p-5 transition-colors hover:bg-sage-50">
           <div><p className="font-bold">{b.service?.name}</p><p className="text-sm text-muted">{fmtDateTime(b.start)} with {b.stylist?.name}</p></div>
           <div className="flex items-center gap-3"><Badge tone={statusTone(b.status)}>{b.status.replace('_', ' ')}</Badge>{b.status === 'booked' && new Date(b.start) > new Date() && <Button size="sm" variant="outline" onClick={() => cancel(b._id)}>Cancel</Button>}</div>
         </li>))}</ul>}
