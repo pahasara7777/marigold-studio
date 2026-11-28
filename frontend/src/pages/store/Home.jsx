@@ -43,21 +43,21 @@ export default function Home() {
         </div>
       </section>
 
-      <AnimatedSection className="mx-auto grid max-w-7xl divide-y divide-sage-300 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
+      <div className="border-b border-sage-300"><AnimatedSection className="mx-auto grid max-w-7xl divide-y divide-sage-300 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
         {[[Leaf, 'Salon-grade', 'Chosen and tested by our stylists'], [Truck, 'Fast delivery', 'Free over $60, tracked to your door'], [CalendarCheck, 'Book online', 'Pick a service, stylist and time']].map(([Icon, t, s]) => (
           <Item key={t} className="flex items-center gap-4 py-8 sm:px-8 sm:first:pl-0"><Icon size={22} className="shrink-0 text-tomato" strokeWidth={1.5} /><div><h3 className="font-display text-lg">{t}</h3><p className="text-sm text-muted">{s}</p></div></Item>
         ))}
-      </AnimatedSection>
+      </AnimatedSection></div>
 
-      <AnimatedSection className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-4 pb-4 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6"><ScrollReveal className="mb-6 flex items-end justify-between gap-4 border-b border-sage-300 pb-5"><div><p className="eyebrow mb-1">Find your ritual</p><h2 className="text-4xl">Shop by category</h2></div><Link to="/shop" className="text-xs font-semibold uppercase tracking-[0.14em] underline decoration-tomato decoration-2 underline-offset-8 hover:text-tomato-700">All products</Link></ScrollReveal><AnimatedSection className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[['Hair', 'n14.jpg'], ['Skin', 'n16.jpg'], ['Nails', 'n19.jpg']].map(([c, img]) => (
-          <Item key={c}><Link to={`/shop?category=${c}`} className="group relative flex h-40 items-end justify-between overflow-hidden rounded-[var(--radius-lg)] p-5 text-off shadow-card sm:h-56">
+          <Item key={c}><Link to={`/shop?category=${c}`} className="group relative flex h-48 items-end justify-between overflow-hidden rounded-[var(--radius-lg)] p-6 text-off sm:h-72">
             <img src={`/images/${img}`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
             <span className="relative font-display text-2xl font-extrabold sm:text-3xl">{c}</span><ArrowRight size={20} className="relative transition-transform group-hover:translate-x-1" />
           </Link></Item>
         ))}
-      </AnimatedSection>
+      </AnimatedSection></section>
 
       {[['Best sellers', feat, 'Our stylists reach for these first'], ['New arrivals', fresh, 'Just landed on the shelf']].map(([title, st, sub]) => (
         <section key={title} className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
