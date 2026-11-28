@@ -44,7 +44,7 @@ function Wishlist() {
   const state = useApi(() => (ids.length ? productApi.list({ limit: 100 }) : Promise.resolve({ data: { items: [] } })), [ids.length]);
   return (
     <StateView state={state} skeleton={<Skeleton className="h-40" />} isEmpty={() => !ids.length} empty={<EmptyState title="Your wishlist is empty" text="Tap the heart on any product to save it here." action={<Link to="/shop"><Button>Browse the shop</Button></Link>} />}>
-      {(d) => <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">{d.data.items.filter((p) => ids.includes(p._id)).map((p) => <ProductCard key={p._id} product={p} />)}</div>}
+      {(d) => <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3">{d.data.items.filter((p) => ids.includes(p._id)).map((p) => <ProductCard key={p._id} product={p} />)}</div>}
     </StateView>
   );
 }
