@@ -48,7 +48,7 @@ export default function Auth({ mode }) {
 
   return (
     <PageTransition className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-20">
-      <img src="/images/n13.jpg" alt="" className="hidden aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover md:block" />
+      <img src="/images/svc-balayage.jpg" alt="" className="hidden aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover md:block" />
       <div className="mx-auto w-full max-w-md">
         <h1 className="text-4xl font-extrabold">{title}</h1><p className="mt-2 text-muted">{sub}</p>
         <AnimatePresence mode="wait">
