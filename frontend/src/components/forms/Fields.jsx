@@ -4,7 +4,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { cx } from '../../utils/format.js';
 import { passwordStrength } from '../../validations/index.js';
 
-const base = 'h-11 w-full rounded-[var(--radius-md)] border bg-transparent px-3.5 text-sm text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted/60 focus:border-ink focus:shadow-[0_0_0_3px_rgb(156_175_136/0.5)]';
+const base = 'h-11 w-full rounded-[var(--radius-md)] border bg-transparent px-3.5 text-sm text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted/60 focus:border-ink focus:shadow-[0_0_0_3px_rgb(27_42_33/0.12)]';
 
 export function Field({ label, error, hint, children, htmlFor }) {
   return (
