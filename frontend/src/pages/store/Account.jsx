@@ -75,13 +75,13 @@ function Profile() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <form onSubmit={p.handleSubmit(saveProfile)} className="space-y-4 border border-sage-300 p-6" noValidate>
-        <h2 className="text-xl font-bold">Profile</h2>
+        <h2 className="font-display text-2xl">Profile</h2>
         <Input label="Name" error={p.formState.errors.name?.message} {...p.register('name')} /><Input label="Email" value={user.email} disabled readOnly /><Input label="Phone" error={p.formState.errors.phone?.message} {...p.register('phone')} />
         <p className="text-sm text-muted">{user.loyaltyPoints || 0} loyalty points</p>
         <Button type="submit" loading={p.formState.isSubmitting}>Save changes</Button>
       </form>
       <div className="space-y-4 border border-sage-300 p-6">
-        <h2 className="text-xl font-bold">Addresses</h2>
+        <h2 className="font-display text-2xl">Addresses</h2>
         {(user.addresses || []).map((x) => <div key={x._id} className="flex items-center justify-between rounded-[var(--radius-md)] bg-sage-50 p-3 text-sm"><span>{x.line1}, {x.city} {x.isDefault && <Badge tone="sage">Default</Badge>}</span><button aria-label="Remove address" onClick={() => removeAddress(x._id)} className="text-tomato-700"><Trash2 size={16} /></button></div>)}
         <form onSubmit={a.handleSubmit(addAddress)} className="space-y-3" noValidate>
           <Input label="Street address" error={a.formState.errors.line1?.message} {...a.register('line1')} /><div className="grid grid-cols-2 gap-3"><Input label="City" error={a.formState.errors.city?.message} {...a.register('city')} /><Input label="Postcode" {...a.register('postcode')} /></div>
