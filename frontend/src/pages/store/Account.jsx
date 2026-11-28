@@ -74,13 +74,13 @@ function Profile() {
   const removeAddress = async (id) => { try { const r = await authApi.removeAddress(id); setUser({ ...user, addresses: r.data.user.addresses }); toast.success('Address removed'); } catch (e) { toast.error(parseError(e).message); } };
   return (
     <div className="grid gap-8 lg:grid-cols-2">
-      <form onSubmit={p.handleSubmit(saveProfile)} className="space-y-4 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6" noValidate>
+      <form onSubmit={p.handleSubmit(saveProfile)} className="space-y-4 border border-sage-300 p-6" noValidate>
         <h2 className="text-xl font-bold">Profile</h2>
         <Input label="Name" error={p.formState.errors.name?.message} {...p.register('name')} /><Input label="Email" value={user.email} disabled readOnly /><Input label="Phone" error={p.formState.errors.phone?.message} {...p.register('phone')} />
         <p className="text-sm text-muted">{user.loyaltyPoints || 0} loyalty points</p>
         <Button type="submit" loading={p.formState.isSubmitting}>Save changes</Button>
       </form>
-      <div className="space-y-4 rounded-[var(--radius-lg)] border border-sage-300 bg-white/50 p-6">
+      <div className="space-y-4 border border-sage-300 p-6">
         <h2 className="text-xl font-bold">Addresses</h2>
         {(user.addresses || []).map((x) => <div key={x._id} className="flex items-center justify-between rounded-[var(--radius-md)] bg-sage-50 p-3 text-sm"><span>{x.line1}, {x.city} {x.isDefault && <Badge tone="sage">Default</Badge>}</span><button aria-label="Remove address" onClick={() => removeAddress(x._id)} className="text-tomato-700"><Trash2 size={16} /></button></div>)}
         <form onSubmit={a.handleSubmit(addAddress)} className="space-y-3" noValidate>
